@@ -120,8 +120,31 @@ h3 {
 }
 
 p,
-ul {
+ul,
+ol,
+pre {
   margin: 0 0 1rem;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* Text a reader copies whole. It wraps rather than scrolling sideways, so
+   all of it can be read and selected on a phone, and a long link breaks
+   anywhere it has to. */
+pre {
+  padding: 0.8rem 1rem;
+  background: var(--bar);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  font-size: 0.85rem;
 }
 
 li {

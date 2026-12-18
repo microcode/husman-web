@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Import a meal from a link | Husman</title>
+    <meta name="description" content="How to log a meal in Husman from a link in a Claude reply, and the format of the link.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://husman.microcode.se/import-links/">
+    <link rel="alternate" hreflang="en" href="https://husman.microcode.se/import-links/">
+    <link rel="alternate" hreflang="x-default" href="https://husman.microcode.se/import-links/">
+    <link rel="alternate" hreflang="sv" href="https://husman.microcode.se/sv/import-links/">
+    <link rel="stylesheet" href="/assets/style.css">
+  </head>
+  <body>
+    <header class="bar">
+      <a class="home" href="/">Husman</a>
+      <nav class="languages" aria-label="Language">
+        <span class="current" lang="en" aria-current="true">English</span>
+        <a href="/sv/import-links/" lang="sv" hreflang="sv">Svenska</a>
+      </nav>
+    </header>
+    <main>
+<h1>Import a meal from a link</h1>
+<p>An import link carries one meal: its name, its energy and any other nutrition values that are known. Tap the link on your iPhone or iPad and Husman opens a new meal with those values filled in. You check them, change anything that is wrong, and tap Add.</p>
+<p>The links are made with Claude in mind. Ask Claude to estimate the nutrition of a meal and it can end its reply with a link that logs the meal. Other apps and pages can build the same links. The format is described at the end of this page.</p>
+<h2 id="set-up-claude">Set up Claude</h2>
+<p>Claude writes these links when its instructions tell it how. Copy the text below into the instructions of a Claude project you use for food, or into the personal preferences in Claude's settings.</p>
+<pre><code>When you estimate the nutrition of a meal, end your reply with a link that imports it into Husman. Write it as a Markdown link with the text "Import" followed by the meal's name, pointing to https://husman.microcode.se/import#v=1&amp;item=NAME&amp;kcal=ENERGY
+
+Put v=1 first, then item and kcal. Percent-encode the name, with %20 for each space. Add the values you estimated: protein, carbs, sugars, fat, sat (saturated fat) and fibre in grams, salt in grams of salt, iron, calcium and vitc (vitamin C) in milligrams, and vitd (vitamin D) in micrograms. Leave out every value you did not estimate, and never write 0 for a value you do not know. Add meal=breakfast, lunch, dinner or snack when the meal is clear. Add date=YYYY-MM-DD only when the meal was not eaten today. Use a point for decimals and write no units. The values in the link must match the ones in your reply.</code></pre>
+<h2 id="open-a-link">Open a link</h2>
+<ol>
+<li>Tap the link on the iPhone or iPad where Husman is installed.</li>
+<li>Husman opens on the Log tab with a new meal. The name, the meal and the values from the link are filled in. Values the link does not give are left empty.</li>
+<li>Check the values. If you ate the meal at another time, pick a different meal.</li>
+<li>Tap Add. Husman saves the meal and logs it to the day.</li>
+</ol>
+<p>Nothing is saved until you tap Add. Cancel closes the meal and leaves your log as it was.</p>
+<p>If you are in the middle of something in Husman when you tap the link, such as a meal you have started writing, the link's meal opens when you are done. It waits for five minutes. After that, tap the link again.</p>
+<h2 id="if-the-link-opens-a-web-page">If the link opens a web page</h2>
+<p>A link that opens a page on this website titled Open in Husman did not reach the app. Check that Husman is installed on the device. If it is, go back, press and hold the link, and choose Open in Husman. iOS remembers that choice for later links.</p>
+<h2 id="if-husman-cannot-read-the-link">If Husman cannot read the link</h2>
+<p>Husman checks the whole link before it opens anything. When some part of it cannot be read, Husman says "This link could not be read." and opens nothing. Ask for the link again, or enter the meal by hand.</p>
+<p>A link made for a later version of Husman shows "This link needs a newer version of Husman." Update Husman from the App Store and tap the link again.</p>
+<h2 id="your-data">Your data</h2>
+<p>The meal's values come after the # in the link. Your device keeps that part of a link to itself, so the values are not sent to this website, even when the link opens here in Safari. Husman reads the link on your device and does not contact any server to do it.</p>
+<h2 id="the-link-format">The link format</h2>
+<p>This part is for anyone who wants to build links without Claude. A link looks like this:</p>
+<pre><code>https://husman.microcode.se/import#v=1&amp;item=Meatballs%20with%20mash&amp;kcal=780&amp;protein=38&amp;carbs=62&amp;salt=3.1&amp;meal=lunch</code></pre>
+<p>After the # come pairs of a key and a value, written <code>key=value</code> and joined with <code>&amp;</code>. Percent-encode the name as UTF-8, with <code>%20</code> for a space. Write numbers with a point for decimals, with no units and no thousands separator, up to 100000 and with at most four decimals.</p>
+<p>Every link has these three:</p>
+<ul>
+<li><code>v</code>: the format version, <code>1</code>.</li>
+<li><code>item</code>: the meal's name, at most 200 characters.</li>
+<li><code>kcal</code>: energy in kilocalories.</li>
+</ul>
+<p>These nutrition values can be added:</p>
+<ul>
+<li><code>protein</code>, <code>carbs</code>, <code>sugars</code>, <code>fat</code>, <code>sat</code> (saturated fat) and <code>fibre</code>, in grams. <code>carbs</code> is carbohydrate as an EU nutrition label gives it, without fibre.</li>
+<li><code>salt</code>, in grams of salt.</li>
+<li><code>iron</code>, <code>calcium</code> and <code>vitc</code> (vitamin C), in milligrams.</li>
+<li><code>vitd</code> (vitamin D), in micrograms.</li>
+</ul>
+<p>These decide where the meal is logged:</p>
+<ul>
+<li><code>meal</code>: <code>breakfast</code>, <code>lunch</code>, <code>dinner</code> or <code>snack</code>. Without it, Husman picks the meal whose usual time is closest to when the link is opened.</li>
+<li><code>date</code>: the day, written <code>YYYY-MM-DD</code>, today or earlier. Without it, the meal is logged today.</li>
+</ul>
+<p>Leave out any value that is not known. Husman then leaves it empty, and a value written as <code>0</code> is logged as zero. Husman passes over keys it does not know. A key given twice, a number written with a comma, an unknown meal or a date in the future makes the whole link unreadable.</p>
+    </main>
+    <footer>
+      <p>Husman is made by Microcode. Questions: <a href="mailto:husman@microcode.se">husman@microcode.se</a></p>
+    </footer>
+  </body>
+</html>

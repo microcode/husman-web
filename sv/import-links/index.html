@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Importera en måltid från en länk | Husman</title>
+    <meta name="description" content="Så loggar du en måltid i Husman från en länk i ett svar från Claude, och länkens format.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://husman.microcode.se/sv/import-links/">
+    <link rel="alternate" hreflang="en" href="https://husman.microcode.se/import-links/">
+    <link rel="alternate" hreflang="x-default" href="https://husman.microcode.se/import-links/">
+    <link rel="alternate" hreflang="sv" href="https://husman.microcode.se/sv/import-links/">
+    <link rel="stylesheet" href="/assets/style.css">
+  </head>
+  <body>
+    <header class="bar">
+      <a class="home" href="/sv/">Husman</a>
+      <nav class="languages" aria-label="Språk">
+        <a href="/import-links/" lang="en" hreflang="en">English</a>
+        <span class="current" lang="sv" aria-current="true">Svenska</span>
+      </nav>
+    </header>
+    <main>
+<h1>Importera en måltid från en länk</h1>
+<p>En importlänk innehåller en måltid: dess namn, energi och de andra näringsvärden som är kända. Tryck på länken på din iPhone eller iPad så öppnar Husman en ny måltid med värdena ifyllda. Du kontrollerar dem, ändrar det som är fel och trycker på Lägg till.</p>
+<p>Länkarna är gjorda för att användas med Claude. Be Claude uppskatta näringsvärdet i en måltid så kan svaret avslutas med en länk som loggar måltiden. Andra appar och sidor kan skapa samma länkar. Formatet beskrivs längst ner på den här sidan.</p>
+<h2 id="ställ-in-claude">Ställ in Claude</h2>
+<p>Claude skriver de här länkarna när instruktionerna säger hur. Kopiera texten nedan till instruktionerna för ett Claude-projekt du använder för mat, eller till dina personliga preferenser i Claudes inställningar.</p>
+<pre><code>När du uppskattar näringsvärdet i en måltid, avsluta svaret med en länk som importerar den till Husman. Skriv den som en Markdown-länk med texten "Importera" följt av måltidens namn, som pekar på https://husman.microcode.se/import#v=1&amp;item=NAMN&amp;kcal=ENERGI
+
+Skriv v=1 först, sedan item och kcal. Procentkoda namnet, med %20 för varje mellanslag. Lägg till de värden du har uppskattat: protein, carbs (kolhydrater), sugars (socker), fat (fett), sat (mättat fett) och fibre (fiber) i gram, salt i gram salt, iron (järn), calcium (kalcium) och vitc (C-vitamin) i milligram, och vitd (D-vitamin) i mikrogram. Utelämna alla värden du inte har uppskattat, och skriv aldrig 0 för ett värde du inte vet. Lägg till meal=breakfast, lunch, dinner eller snack när det är klart vilken måltid det är. Lägg bara till date=ÅÅÅÅ-MM-DD när måltiden inte åts i dag. Använd punkt som decimaltecken och skriv inga enheter. Värdena i länken ska stämma med dem i ditt svar.</code></pre>
+<h2 id="öppna-en-länk">Öppna en länk</h2>
+<ol>
+<li>Tryck på länken på den iPhone eller iPad där Husman är installerad.</li>
+<li>Husman öppnas på fliken Logg med en ny måltid. Namnet, måltiden och värdena från länken är ifyllda. Värden som länken inte anger lämnas tomma.</li>
+<li>Kontrollera värdena. Om du åt vid en annan tid kan du välja en annan måltid.</li>
+<li>Tryck på Lägg till. Husman sparar måltiden och loggar den på dagen.</li>
+</ol>
+<p>Inget sparas förrän du trycker på Lägg till. Avbryt stänger måltiden och lämnar loggen som den var.</p>
+<p>Om du är mitt i något i Husman när du trycker på länken, till exempel en måltid du har börjat skriva, öppnas länkens måltid när du är klar. Den väntar i fem minuter. Tryck på länken igen efter det.</p>
+<h2 id="om-länken-öppnar-en-webbsida">Om länken öppnar en webbsida</h2>
+<p>En länk som öppnar en sida på den här webbplatsen med rubriken Öppna i Husman nådde inte appen. Kontrollera att Husman är installerad på enheten. Om den är det kan du gå tillbaka, trycka länge på länken och välja Öppna i Husman. iOS kommer ihåg valet för senare länkar.</p>
+<h2 id="om-husman-inte-kan-läsa-länken">Om Husman inte kan läsa länken</h2>
+<p>Husman kontrollerar hela länken innan något öppnas. Om någon del inte går att läsa visar Husman "Länken kunde inte läsas." och öppnar ingenting. Be om länken igen, eller för in måltiden för hand.</p>
+<p>En länk som är gjord för en senare version av Husman visar "Länken kräver en nyare version av Husman." Uppdatera Husman från App Store och tryck på länken igen.</p>
+<h2 id="dina-uppgifter">Dina uppgifter</h2>
+<p>Måltidens värden står efter # i länken. Den delen av en länk stannar på din enhet, så värdena skickas inte till den här webbplatsen, inte ens när länken öppnas här i Safari. Husman läser länken på din enhet och kontaktar ingen server för att göra det.</p>
+<h2 id="länkformatet">Länkformatet</h2>
+<p>Den här delen är för den som vill skapa länkar utan Claude. En länk ser ut så här:</p>
+<pre><code>https://husman.microcode.se/import#v=1&amp;item=K%C3%B6ttbullar%20med%20mos&amp;kcal=780&amp;protein=38&amp;carbs=62&amp;salt=3.1&amp;meal=lunch</code></pre>
+<p>Efter # kommer par av en nyckel och ett värde, skrivna <code>nyckel=värde</code> och åtskilda med <code>&amp;</code>. Procentkoda namnet som UTF-8, med <code>%20</code> för mellanslag. Skriv tal med punkt som decimaltecken, utan enheter och utan tusentalsavgränsare, upp till 100000 och med högst fyra decimaler.</p>
+<p>Varje länk har de här tre:</p>
+<ul>
+<li><code>v</code>: formatets version, <code>1</code>.</li>
+<li><code>item</code>: måltidens namn, högst 200 tecken.</li>
+<li><code>kcal</code>: energi i kilokalorier.</li>
+</ul>
+<p>De här näringsvärdena kan läggas till:</p>
+<ul>
+<li><code>protein</code>, <code>carbs</code> (kolhydrater), <code>sugars</code> (socker), <code>fat</code> (fett), <code>sat</code> (mättat fett) och <code>fibre</code> (fiber), i gram. <code>carbs</code> är kolhydrater som en EU-märkning anger dem, utan fiber.</li>
+<li><code>salt</code>, i gram salt.</li>
+<li><code>iron</code> (järn), <code>calcium</code> (kalcium) och <code>vitc</code> (C-vitamin), i milligram.</li>
+<li><code>vitd</code> (D-vitamin), i mikrogram.</li>
+</ul>
+<p>De här bestämmer var måltiden loggas:</p>
+<ul>
+<li><code>meal</code>: <code>breakfast</code>, <code>lunch</code>, <code>dinner</code> eller <code>snack</code>, det vill säga frukost, lunch, middag eller mellanmål. Utan den väljer Husman den måltid vars vanliga tid ligger närmast när länken öppnas.</li>
+<li><code>date</code>: dagen, skriven <code>ÅÅÅÅ-MM-DD</code>, i dag eller tidigare. Utan den loggas måltiden i dag.</li>
+</ul>
+<p>Utelämna värden som inte är kända. Husman lämnar dem då tomma, och ett värde som skrivs som <code>0</code> loggas som noll. Husman hoppar över nycklar den inte känner till. En nyckel som anges två gånger, ett tal skrivet med komma, en okänd måltid eller ett datum i framtiden gör att hela länken inte går att läsa.</p>
+    </main>
+    <footer>
+      <p>Husman görs av Microcode. Frågor: <a href="mailto:husman@microcode.se">husman@microcode.se</a></p>
+    </footer>
+  </body>
+</html>
