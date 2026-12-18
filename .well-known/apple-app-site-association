@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["WX8923QGEJ.se.microcode.Kokbok"],
+        "components": [
+          { "/": "/import", "comment": "A meal to import, carried in the fragment" },
+          { "/": "/import/", "comment": "The same, as Pages writes the address" }
+        ]
+      }
+    ]
+  }
+}
